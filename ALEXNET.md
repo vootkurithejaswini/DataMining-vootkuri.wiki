@@ -4,9 +4,9 @@ ImageNet  project was started in 2007. This project downloaded billion images fr
 # ILSVRC (ImageNet Large-Scale Visual Recognition Challenge)
 ILSVRC is an annual competition held in 2012. This uses a subset of ImageNet with roughly 1000 images in each of 1000 categories. They used 1.2 million training images, 50,000 validation images, and 150,000 testing images.  
 
-# Top-1 error
+### Top-1 error
 This makes the top one guess about the image label.
-# Top-5 error
+### Top-5 error
 This makes the top five guesses about the image label.  
 
 # Normalization
@@ -22,18 +22,18 @@ https://papers.nips.cc/paper/4824-imagenet-classification-with-deep-convolutiona
 # Convolution layers
 Convolution layers extracts the features from the input image. We apply convolution layer in two dimensions that is the width and height of the image. The input image, has a total of three matrices of pixels one matrix each for the red, blue and green color channels. The convolution kernel, a single matrix of floating point numbers.  The output of the kernel is the altered image which is called a feature map.  
 
-# Stride 
+### Stride 
 Stride is the number of pixels by which we slide our filter matrix over the input matrix. When the stride is 1 then we move the filters one pixel at a time. When the stride is 2, then the filters jump 2 pixels at a time as we slide them around. Having a larger stride will produce smaller feature maps.  
 
-# Padding 
+### Padding 
 The padding defines how the border of a sample is handled. A padded convolution will keep the output dimensions equal to the input, whereas unpadded convolutions will crop away some of the borders if the kernel is larger than 1.
 If the input matrix is padded with zeros around the border, we can apply the filter to bordering elements of our input image matrix which allows us to control the size of the feature maps.  
  
-# Output Size
+#### Output Size
 The size of output by running a filter over the input image is calculated by,
 output size = (N – F)/S + 1, where N=size of original image, F= size of filter, S=stride.  
 
-# Example
+#### Example
 Given, image Size: 227 x 227 x 3 and 96 filters of size 11x11 with stride of 4 and padding 0.
 output size = (227-11)/4 + 1 = 55 is the size of the outcome. 
 
@@ -48,7 +48,7 @@ Fully-Connected layer implies that every neuron in the previous layer is connect
 High-level features of the input image are derived from the outputs of convolutional and pooling layers.
 Fully Connected layer uses these features for classifying the input image into various classes based on the training dataset. this is the cheap way of learning non-linear combinations of these features.  
 
-# Difference between a convolution layer and a fully-connected layer
+## Difference between a convolution layer and a fully-connected layer
 Convolutional layers just "slide" the same filters across the input, so it can basically deal with input of an arbitrary spatial size. While Fully connected layers can only deal with input of a fixed size, because it requires a certain amount of parameters to "fully connect" the input and output.
 
 
@@ -72,16 +72,16 @@ Alexnet architecture has 60 million parameters which turns out to be insufficien
  
 # Reducing Overfitting
 To reduce overfitting we use two ways
-#Data Augmentation:
+## Data Augmentation
 A good way to make the most out of a dataset is often to augment it by distorting each sample in a way that ensures the label stays valid. In this method they artificially enlarged the dataset using label-preserving transformations.  
  
-# Applying translations and horizontal reflections
+### Applying translations and horizontal reflections
 First form is by applying translations and horizontal reflections, this is done by extracting random 224 × 224 patches from the 256×256 images and training our network on these extracted patches and increasing the number of training images by a factor of 2048 in the process.  
  
-# Altering the intensities of the RGB channels
+### Altering the intensities of the RGB channels
 The second form of data augmentation consists of altering the intensities of the RGB channels in training images. They performed PCA on the set of RGB pixel values throughout the ImageNet training set.  
 
-# Dropout
+## Dropout
 Dropout consists of setting to zero the output of each hidden neuron with probability 0.5. The neurons which are “dropped out” in this way do not contribute to the forward pass and do not participate in back propagation. Dropout is used in the first two fully-connected layers. Without dropout, our network exhibits substantial overfitting.  
 https://medium.com/academic-origami/imagenet-classification-with-deep-convolutional-neural-networks-da7cea972cb7 
 
